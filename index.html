@@ -8,236 +8,181 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --roast: #280B0F; --tamarind: #3B1319; --rubine: #8D3A3C; --wine: #561C24; --wine-2: #6D2932;
-    --camel: #C6B39A; --cream: #E8D8C4; --gold: #D4AF6A; --rose: #E8A9A0;
-    --chrome: linear-gradient(135deg, #f5f5f7 0%, #9da3ad 30%, #ffffff 50%, #6b717c 75%, #e6e8ec 100%);
-    --holo: linear-gradient(120deg, #ff9ad5, #a18cff, #7de2ff, #fff3a1, #ff9ad5);
-  }
+  :root { --bg: #0d0809; --panel: #150d0f; --line: rgba(214,190,170,.14); --beige: #e3cfc0; --sand: #c9ad99; --rose: #d9a0a0; --wine: #5c1f2a; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--roast); color: var(--cream); font-family: "Space Mono", monospace; line-height: 1.6; overflow-x: hidden; }
-  a { color: var(--gold); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; display: block; }
-  h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 400; }
+  body { background: var(--bg); color: var(--beige); font-family: "Space Mono", monospace; font-size: 13px; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .serif { font-family: "Playfair Display", serif; font-weight: 400; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 
-  .wrap { padding: 0 5vw; max-width: 1400px; margin: 0 auto; }
-  .panel { background: var(--tamarind); border: 1px solid rgba(232,216,196,.12); }
-  .label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--camel); }
+  /* top bar + hero */
+  .hero { background: radial-gradient(ellipse at 70% 0%, #5c1f2a 0%, #2a0d12 45%, var(--bg) 85%); padding-bottom: 40px; position: relative; overflow: hidden; }
+  .topbar { display: flex; justify-content: space-between; padding: 22px 28px; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--sand); }
+  .title-wrap { position: relative; height: 380px; }
+  .title { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-family: "Playfair Display", serif; font-size: clamp(90px, 17vw, 240px); line-height: 1; color: #e7cfb8; letter-spacing: .01em; white-space: nowrap; }
+  .hero-photo { position: absolute; left: 50%; transform: translateX(-50%); top: 0; height: 100%; width: auto; max-width: 52%; object-fit: cover; object-position: top; filter: grayscale(.1) contrast(1.05); }
+  .intro { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; align-items: end; padding: 0 28px; position: relative; }
+  .intro h2 { font-family: "Space Mono", monospace; font-size: clamp(18px, 2.2vw, 26px); line-height: 1.35; text-transform: uppercase; color: var(--beige); font-weight: 400; }
+  .pill { display: inline-block; margin-top: 22px; border: 1px solid var(--sand); border-radius: 999px; padding: 10px 22px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .pill:hover { background: var(--beige); color: var(--bg); }
+  .sig { font-family: "Playfair Display", serif; font-style: italic; color: var(--rose); font-size: 22px; margin-top: 18px; }
+  .intro .right { text-align: right; color: var(--sand); font-size: 12px; max-width: 320px; justify-self: end; }
+  .intro .right .loc { margin-top: 28px; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
 
-  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 5vw; flex-wrap: wrap; gap: 10px; }
-  header .logo { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--camel); }
-  nav a { color: var(--camel); margin-left: 18px; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
-  nav a:hover { color: var(--gold); text-decoration: none; }
+  /* sections */
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-transform: uppercase; font-size: 11px; letter-spacing: .14em; color: var(--sand); }
+  .bar a:hover { color: var(--beige); }
 
-  /* Hero */
-  .hero { position: relative; padding: 0 5vw 40px; }
-  .hero-title { font-size: clamp(4.5rem, 16vw, 14rem); line-height: .85; color: var(--camel); letter-spacing: -.01em; text-align: center; }
-  .hero-body { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 30px; align-items: end; margin-top: -4vw; position: relative; }
-  .hero-photo { width: 100%; max-width: 380px; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; justify-self: center; }
-  .hero-left h2 { font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.2; color: var(--cream); margin-bottom: 18px; text-transform: uppercase; font-family: "Space Mono", monospace; font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
-  .hero-right p { color: var(--camel); font-size: .85rem; max-width: 34ch; margin-left: auto; }
-  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--camel); color: var(--cream); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 14px; }
-  .btn:hover { text-decoration: none; background: var(--cream); color: var(--roast); }
-  .signature { font-family: "Playfair Display", serif; font-style: italic; color: var(--rose); font-size: 1.4rem; margin-top: 18px; }
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .project { padding: 22px 26px 26px; border-right: 1px solid var(--line); background: var(--panel); }
+  .project:last-child { border-right: none; }
+  .project:hover { background: #1d1013; }
+  .project .head { display: flex; gap: 10px; align-items: baseline; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+  .project .head b { font-weight: 400; color: var(--sand); }
+  .project .sub { font-size: 11px; color: var(--sand); margin: 4px 0 14px 28px; text-transform: capitalize; }
+  .project .thumb { width: 100%; aspect-ratio: 16/11; object-fit: cover; border: 1px solid var(--line); }
+  .project .thumb.text { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, var(--wine), #1a0a0d); font-family: "Playfair Display", serif; font-size: 34px; color: #e7cfb8; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .tags span { border: 1px solid var(--line); padding: 5px 12px; font-size: 10px; text-transform: uppercase; color: var(--sand); }
 
-  /* Sections */
-  section { padding: 70px 0; }
-  .sec-head { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(232,216,196,.18); padding-top: 16px; margin-bottom: 28px; }
-  .sec-head h2 { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; font-family: "Space Mono", monospace; color: var(--cream); }
-  .sec-head a { font-size: .72rem; color: var(--camel); letter-spacing: .14em; text-transform: uppercase; }
+  .process { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); }
+  .process > div { padding: 28px 30px; }
+  .process > div + div { border-left: 1px solid var(--line); }
+  .label { text-transform: uppercase; font-size: 11px; letter-spacing: .14em; color: var(--sand); margin-bottom: 20px; }
+  .step { display: grid; grid-template-columns: 40px 1fr; gap: 6px; margin-bottom: 14px; }
+  .step .n { font-family: "Playfair Display", serif; font-size: 22px; color: var(--sand); }
+  .step .t { text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+  .step small { display: block; color: var(--sand); font-size: 11px; text-transform: none; }
+  .arc { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--sand); }
+  .arc .ring { width: 220px; height: 220px; border-radius: 50%; border: 1px solid var(--line); position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
+  .arc p { position: relative; font-family: "Playfair Display", serif; font-style: italic; font-size: 19px; color: var(--beige); margin-top: 220px; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tools span { border: 1px solid var(--line); background: #1a0e11; padding: 18px 8px; text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 
-  /* Projects grid */
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(232,216,196,.12); }
-  .proj { background: var(--tamarind); padding: 18px; display: flex; flex-direction: column; color: var(--cream); }
-  .proj:hover { text-decoration: none; background: var(--wine); }
-  .proj .num { font-size: .72rem; color: var(--camel); }
-  .proj .title { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; margin: 6px 0 4px; }
-  .proj .sub { font-size: .75rem; color: var(--camel); margin-bottom: 14px; }
-  .proj .thumb { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--wine); border-radius: 2px; }
-  .proj .thumb.empty { display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-size: 2rem; color: var(--gold); }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .tags span { font-size: .65rem; padding: 4px 10px; border: 1px solid rgba(232,216,196,.25); border-radius: 999px; color: var(--camel); }
+  .exp { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .exp > div { padding: 28px 30px; }
+  .exp > div + div { border-left: 1px solid var(--line); }
+  .exp .q { font-family: "Playfair Display", serif; font-size: 34px; color: var(--rose); line-height: 1; }
+  .exp p { color: var(--beige); font-size: 12px; margin-top: 10px; }
+  .exp .who { color: var(--sand); font-size: 11px; margin-top: 14px; text-transform: uppercase; }
 
-  /* Categories */
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(232,216,196,.12); }
-  .cat { background: var(--roast); padding: 18px; color: var(--cream); display: flex; flex-direction: column; gap: 10px; }
-  .cat:hover { text-decoration: none; background: var(--tamarind); }
-  .cat img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
-  .cat h3 { font-size: 1.3rem; color: var(--gold); }
-  .cat p { font-size: .75rem; color: var(--camel); }
+  .contact { display: grid; grid-template-columns: 1.1fr .9fr 1fr; border-top: 1px solid var(--line); min-height: 380px; }
+  .contact > div { padding: 30px; }
+  .contact > div + div { border-left: 1px solid var(--line); }
+  .contact h3 { font-family: "Playfair Display", serif; font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--beige); font-weight: 400; }
+  .contact h3 em { color: var(--rose); }
+  .contact .open { text-transform: uppercase; font-size: 11px; color: var(--sand); letter-spacing: .08em; }
+  .contact .info p { font-size: 12px; color: var(--sand); margin-bottom: 14px; }
+  .contact .info p b { color: var(--beige); font-weight: 400; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .contact .photo { padding: 0; }
+  .contact .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .sendbtn { display: inline-block; margin-top: 18px; border: 1px solid var(--sand); border-radius: 999px; padding: 10px 22px; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+  .sendbtn:hover { background: var(--beige); color: var(--bg); }
 
-  /* Process + tools */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: rgba(232,216,196,.12); }
-  .two > div { background: var(--tamarind); padding: 30px; }
-  .steps div { display: grid; grid-template-columns: 50px 1fr; padding: 12px 0; border-bottom: 1px solid rgba(232,216,196,.12); }
-  .steps div:last-child { border-bottom: none; }
-  .steps .n { font-family: "Playfair Display", serif; font-size: 1.5rem; color: var(--gold); }
-  .steps small { color: var(--camel); display: block; font-size: .78rem; }
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .tools span { background: var(--wine); padding: 14px; text-align: center; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  footer { text-align: center; padding: 22px; text-transform: uppercase; font-size: 11px; letter-spacing: .2em; color: var(--sand); background: var(--wine); }
 
-  /* About */
-  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
-  .about img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
-  .about p { color: var(--camel); margin-bottom: 14px; }
-  .about .big { font-family: "Playfair Display", serif; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--cream); line-height: 1.25; margin-bottom: 18px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chips span { font-size: .7rem; padding: 6px 12px; border-radius: 999px; background: rgba(141,58,60,.4); color: var(--cream); }
-
-  /* Files */
-  .files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(232,216,196,.12); }
-  .files a { background: var(--roast); padding: 22px; color: var(--cream); font-size: .75rem; }
-  .files a:hover { background: var(--tamarind); text-decoration: none; }
-  .files strong { display: block; font-family: "Playfair Display", serif; font-size: 1.15rem; color: var(--gold); margin-bottom: 4px; font-weight: 400; }
-
-  /* Contact */
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
-  .contact h2 { font-size: clamp(3rem, 7vw, 6rem); line-height: .95; color: var(--cream); }
-  .contact h2 em { color: var(--rose); }
-  .contact .info p { color: var(--camel); margin: 8px 0; font-size: .85rem; }
-  .contact img { width: 100%; max-width: 340px; aspect-ratio: 3/4; object-fit: cover; justify-self: end; }
-  footer { text-align: center; padding: 30px; color: var(--camel); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; border-top: 1px solid rgba(232,216,196,.12); }
-
-  /* Collage */
-  .collage { position: relative; height: 560px; margin-top: 10px; }
-  .collage img { position: absolute; border-radius: 14px; border: 1px solid rgba(212,175,106,.45); box-shadow: 0 18px 50px rgba(0,0,0,.55); height: auto; transition: transform .4s; }
-  .collage img:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 5; }
-  .c1 { left: 2%;  top: 6%;  width: 21%; transform: rotate(-6deg); }
-  .c2 { left: 25%; top: 0;   width: 27%; transform: rotate(3deg); }
-  .c3 { left: 55%; top: 8%;  width: 21%; transform: rotate(-3deg); }
-  .c4 { left: 79%; top: 2%;  width: 19%; transform: rotate(5deg); }
-  .c5 { left: 4%;  top: 58%; width: 19%; transform: rotate(4deg); }
-  .c6 { left: 27%; top: 56%; width: 22%; transform: rotate(-4deg); }
-  .c7 { left: 52%; top: 58%; width: 24%; transform: rotate(2deg); }
-  .c8 { left: 80%; top: 52%; width: 17%; transform: rotate(-5deg); }
-  .face { left: 41%; top: 24%; width: 19%; aspect-ratio: 3/4; object-fit: cover; z-index: 4; border: 3px solid var(--gold) !important; transform: rotate(-1deg); }
-  .collage .spark { position: absolute; width: 90px; height: 90px; background: var(--chrome); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); z-index: 6; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
-  .spark.a { left: 36%; top: 2%; } .spark.b { left: 62%; top: 46%; width: 60px; height: 60px; }
-  @media (max-width: 960px) {
-    .collage { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .collage img { position: static; width: 100% !important; transform: none !important; }
-    .face { grid-column: span 2; max-width: 300px; justify-self: center; }
-    .collage .spark { display: none; }
-  }
-  @media (max-width: 960px) {
-    .hero-body, .two, .about, .contact { grid-template-columns: 1fr; }
-    .grid3, .grid4, .files { grid-template-columns: 1fr 1fr; }
-    .hero-right p { margin-left: 0; }
-    .contact img { justify-self: start; }
-  }
-  @media (max-width: 600px) {
-    .grid3, .grid4, .files, .tools { grid-template-columns: 1fr; }
-    nav a { margin-left: 10px; }
+  @media (max-width: 900px) {
+    .title-wrap { height: 260px; }
+    .intro, .projects, .process, .exp, .contact { grid-template-columns: 1fr; }
+    .project, .process > div + div, .exp > div + div, .contact > div + div { border-right: none; border-left: none; border-top: 1px solid var(--line); }
+    .intro .right { text-align: left; justify-self: start; }
+    .topbar { font-size: 9px; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">Vilu Miranda</div>
-  <nav>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#categorias">Piezas</a>
-    <a href="#sobre">Sobre mí</a>
-    <a href="#archivos">Archivos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<header class="hero">
+  <div class="topbar">
+    <span>Diseñadora digital · UX/UI</span>
+    <span>Portafolio creativo</span>
+  </div>
+
+  <div class="title-wrap">
+    <div class="title">PORTFOLIO</div>
+    <img class="hero-photo" src="https://drive.google.com/uc?export=view&id=1iUxR55nOngQuFkO_L8r8F_FN_RFiqOiS" alt="Vilu Miranda">
+  </div>
+
+  <div class="intro">
+    <div>
+      <h2>Diseño digital que<br>inspira y conecta</h2>
+      <a class="pill" href="#contacto">Disponible para proyectos ✦</a>
+      <div class="sig">Vilu Miranda</div>
+    </div>
+    <div></div>
+    <div class="right">
+      <p>Diseñadora digital con experiencia en comunicación visual, marketing y diseño de productos. Combino creatividad y pensamiento analítico.</p>
+      <div class="loc">Sevilla, España · trabajando en remoto</div>
+    </div>
+  </div>
 </header>
 
-<div class="hero">
-  <h1 class="hero-title">PORTFOLIO</h1>
-  <div class="hero-body">
-    <div class="hero-left">
-      <h2>Diseño digital que<br>inspira y conecta</h2>
-      <a class="btn" href="#contacto">Disponible para proyectos</a>
-    </div>
-    <img class="hero-photo" src="https://drive.google.com/uc?export=view&id=1iUxR55nOngQuFkO_L8r8F_FN_RFiqOiS" alt="Vilu Miranda">
-    <div class="hero-right">
-      <p>Diseñadora digital · UX/UI · Product design &amp; AI. Transformo necesidades de comunicación y negocio en soluciones visuales y tecnológicas.</p>
-      <p style="margin-top:16px">Sevilla, España · trabajando en todo el mundo</p>
-      <div class="signature">Vilu Miranda</div>
-    </div>
-  </div>
-</div>
-
-<section class="wrap" style="padding-top:10px">
-  <div class="collage">
-    <img class="c1" src="https://drive.google.com/uc?export=view&id=1hBKuKwxsl7V_2ebInQ7RiZ2B7v30gGx7" alt="Noús mockup">
-    <img class="c2" src="https://drive.google.com/uc?export=view&id=1Lddm-9pyupHL8yvnYPn4C10yn6ToP-ol" alt="Excursia">
-    <img class="c3" src="https://drive.google.com/uc?export=view&id=1mdCXzGXQbOKHUK4Tw15Xob_noZvn4WD5" alt="Carrusel social media">
-    <img class="c4" src="https://drive.google.com/uc?export=view&id=1mOHzwLy3tGMGEg-Ka0AXS53ridOXz5Id" alt="Web">
-    <img class="c5" src="https://drive.google.com/uc?export=view&id=19NsCPy87ibe1pvZY5qZtv680Di9Hphf4" alt="Historia social media">
-    <img class="c6" src="https://drive.google.com/uc?export=view&id=1qk1679IqVCIchx6wbEc7JxfLzIzSnrIK" alt="Infraservix">
-    <img class="c7" src="https://drive.google.com/uc?export=view&id=1CyV9q8d6qc_bY07vJfeQNyZJoBve8DiL" alt="Home web">
-    <img class="c8" src="https://drive.google.com/uc?export=view&id=1_vELqHLtPWkPUSRRBGkNswQVvy06WEJG" alt="Excursia portada">
-    <img class="face" src="https://drive.google.com/uc?export=view&id=1a7Eeb8iB2hr9Tvfzl0lg00N7Cc1tK6dn" alt="Vilu Miranda">
-    <div class="spark a"></div>
-    <div class="spark b"></div>
-  </div>
-</section>
-
-<section id="proyectos" class="wrap">
-  <div class="sec-head"><h2>Proyectos seleccionados</h2><a href="#categorias">Ver todas las piezas →</a></div>
-  <div class="grid3">
-    <a class="proj" href="nous.html">
-      <span class="num">01</span>
-      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1hBKuKwxsl7V_2ebInQ7RiZ2B7v30gGx7" alt="Noús">
-      <div class="title">Noús</div>
+<section id="proyectos">
+  <div class="bar"><span>Proyectos seleccionados ✦</span><a href="#piezas">Ver todos →</a></div>
+  <div class="projects">
+    <a class="project" href="nous.html">
+      <div class="head"><b>01</b> Noús</div>
       <div class="sub">App móvil · Parejas</div>
+      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1hBKuKwxsl7V_2ebInQ7RiZ2B7v30gGx7" alt="Noús">
       <div class="tags"><span>UX/UI</span><span>Mobile</span><span>Branding</span></div>
     </a>
-    <a class="proj" href="excursia.html">
-      <span class="num">02</span>
-      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1Lddm-9pyupHL8yvnYPn4C10yn6ToP-ol" alt="Excursia">
-      <div class="title">Excursia</div>
+    <a class="project" href="excursia.html">
+      <div class="head"><b>02</b> Excursia</div>
       <div class="sub">App móvil · Turismo</div>
+      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1Lddm-9pyupHL8yvnYPn4C10yn6ToP-ol" alt="Excursia">
       <div class="tags"><span>UX/UI</span><span>Mobile</span><span>Branding</span></div>
     </a>
-    <a class="proj" href="techmanager.html">
-      <span class="num">03</span>
-      <div class="thumb empty">TechManager</div>
-      <div class="title">TechManager Pro</div>
+    <a class="project" href="techmanager.html">
+      <div class="head"><b>03</b> TechManager Pro</div>
       <div class="sub">Plataforma · Reparaciones</div>
+      <div class="thumb text">TechManager</div>
       <div class="tags"><span>Plataforma</span><span>Presentación</span></div>
     </a>
   </div>
 </section>
 
-<section id="categorias" class="wrap">
-  <div class="sec-head"><h2>Piezas por categoría</h2></div>
-  <div class="grid4">
-    <a class="cat" href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener">
-      <img src="https://drive.google.com/uc?export=view&id=1mdCXzGXQbOKHUK4Tw15Xob_noZvn4WD5" alt="Social media">
-      <h3>Social media</h3><p>Carruseles, historias y piezas para redes.</p>
+<section id="piezas">
+  <div class="bar"><span>Piezas por categoría ✦</span><a href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener">Carpeta completa →</a></div>
+  <div class="projects">
+    <a class="project" href="https://drive.google.com/file/d/1mdCXzGXQbOKHUK4Tw15Xob_noZvn4WD5/view?usp=drivesdk" target="_blank" rel="noopener">
+      <div class="head"><b>04</b> Social media</div>
+      <div class="sub">Carruseles y piezas para redes</div>
+      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1mdCXzGXQbOKHUK4Tw15Xob_noZvn4WD5" alt="Social media">
+      <div class="tags"><span>Redes</span><span>Carrusel</span></div>
     </a>
-    <a class="cat" href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener">
-      <img src="https://drive.google.com/uc?export=view&id=1mOHzwLy3tGMGEg-Ka0AXS53ridOXz5Id" alt="Webs">
-      <h3>Webs</h3><p>Diseños de páginas web y mockups responsive.</p>
+    <a class="project" href="https://drive.google.com/file/d/1mOHzwLy3tGMGEg-Ka0AXS53ridOXz5Id/view?usp=drivesdk" target="_blank" rel="noopener">
+      <div class="head"><b>05</b> Webs</div>
+      <div class="sub">Diseño web y responsive</div>
+      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1mOHzwLy3tGMGEg-Ka0AXS53ridOXz5Id" alt="Webs">
+      <div class="tags"><span>Web design</span><span>Responsive</span></div>
     </a>
-    <a class="cat" href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener">
-      <img src="https://drive.google.com/uc?export=view&id=1qk1679IqVCIchx6wbEc7JxfLzIzSnrIK" alt="Identidad">
-      <h3>Identidad y marca</h3><p>Infraservix, historia, visión y misión.</p>
-    </a>
-    <a class="cat" href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener">
-      <img src="https://drive.google.com/uc?export=view&id=1CyV9q8d6qc_bY07vJfeQNyZJoBve8DiL" alt="Impresión">
-      <h3>Impresión</h3><p>Posters, cartillas y piezas para imprimir.</p>
+    <a class="project" href="https://drive.google.com/file/d/1qk1679IqVCIchx6wbEc7JxfLzIzSnrIK/view?usp=drivesdk" target="_blank" rel="noopener">
+      <div class="head"><b>06</b> Identidad y marca</div>
+      <div class="sub">Infraservix, historia, visión y misión</div>
+      <img class="thumb" src="https://drive.google.com/uc?export=view&id=1qk1679IqVCIchx6wbEc7JxfLzIzSnrIK" alt="Identidad">
+      <div class="tags"><span>Branding</span><span>Identidad</span></div>
     </a>
   </div>
 </section>
 
-<section class="wrap">
-  <div class="two">
-    <div class="steps">
-      <div><span class="n">01</span><span>Descubrir<small>Entender objetivos, público y visión.</small></span></div>
-      <div><span class="n">02</span><span>Definir<small>Investigación, análisis y estrategia.</small></span></div>
-      <div><span class="n">03</span><span>Diseñar<small>Wireframes, flujos y UI.</small></span></div>
-      <div><span class="n">04</span><span>Desarrollar<small>Llevar el diseño a código limpio y responsive.</small></span></div>
-      <div><span class="n">05</span><span>Entregar<small>Pruebas, optimización y lanzamiento.</small></span></div>
+<section>
+  <div class="process">
+    <div>
+      <div class="label">Mi proceso ✦</div>
+      <div class="step"><span class="n">01</span><span class="t">Descubrir<small>Entender objetivos, público y visión.</small></span></div>
+      <div class="step"><span class="n">02</span><span class="t">Definir<small>Investigación, análisis y estrategia.</small></span></div>
+      <div class="step"><span class="n">03</span><span class="t">Diseñar<small>Wireframes, flujos y UI.</small></span></div>
+      <div class="step"><span class="n">04</span><span class="t">Desarrollar<small>Código limpio y responsive.</small></span></div>
+      <div class="step"><span class="n">05</span><span class="t">Entregar<small>Pruebas, optimización y lanzamiento.</small></span></div>
+    </div>
+    <div class="arc">
+      <div class="ring"></div>
+      <p>Un proceso pensado<br>para resultados reales.</p>
     </div>
     <div>
-      <div class="label" style="margin-bottom:18px">Herramientas</div>
+      <div class="label">Herramientas ✦</div>
       <div class="tools">
         <span>Figma</span><span>Photoshop</span><span>Illustrator</span>
         <span>InDesign</span><span>After Effects</span><span>Next.js</span>
@@ -247,45 +192,47 @@
   </div>
 </section>
 
-<section id="sobre" class="wrap">
-  <div class="about">
-    <img src="https://drive.google.com/uc?export=view&id=1a7Eeb8iB2hr9Tvfzl0lg00N7Cc1tK6dn" alt="Vilu Miranda">
+<section>
+  <div class="exp">
     <div>
-      <div class="label" style="margin-bottom:14px">Sobre mí</div>
-      <p class="big">Combino creatividad, análisis y tecnología para crear productos digitales.</p>
-      <p>Diseñadora digital con experiencia en comunicación visual, marketing y diseño de productos. Mi trabajo va desde el diseño gráfico y UX/UI hasta la conceptualización de herramientas empresariales con inteligencia artificial.</p>
-      <p>Visión multidisciplinar, autonomía y ganas de aprender tecnologías nuevas.</p>
-      <p><strong>Experiencia actual:</strong> Asistencia de gerencia y desarrollo digital en Macelesa Servicios Profesionales, S.L.</p>
-      <div class="chips"><span>Español · nativo</span><span>Inglés · B1</span><span>Diplomado UX/UI</span><span>Curso IA</span></div>
+      <div class="q">“</div>
+      <p>Asistencia de gerencia y desarrollo digital: conceptualización y desarrollo autónomo de una plataforma CRM.</p>
+      <div class="who">Macelesa Servicios Profesionales · Actual</div>
+    </div>
+    <div>
+      <div class="q">“</div>
+      <p>Diseño de piezas gráficas y apoyo en diseño digital para comunicación institucional.</p>
+      <div class="who">Universidad Distrital · 2024 – 2025</div>
+    </div>
+    <div>
+      <div class="q">“</div>
+      <p>Diseño de material promocional, campañas digitales y estrategias de branding.</p>
+      <div class="who">Supplies de Colombia · 2023</div>
     </div>
   </div>
 </section>
 
-<section id="archivos" class="wrap">
-  <div class="sec-head"><h2>Archivos</h2></div>
-  <div class="files">
-    <a href="https://drive.google.com/file/d/1xxZpfEj5pThhRW4xa2Srf5SWW7IzKEUr/view?usp=drivesdk" target="_blank" rel="noopener"><strong>Mi CV</strong>CV Esp Diseño.pdf</a>
-    <a href="https://drive.google.com/file/d/1DdUXSzqdGjXa9LCzWq8RdNwRlu9H0CQ0/view?usp=drivesdk" target="_blank" rel="noopener"><strong>Portafolio</strong>portfolio.pdf</a>
-    <a href="https://drive.google.com/file/d/1X10giduFATz8Z559pGMtBdwtMOocIoxA/view?usp=drivesdk" target="_blank" rel="noopener"><strong>Portafolio BL</strong>portfolio bl.pdf</a>
-    <a href="https://drive.google.com/drive/folders/1lpMZMmKW_lKU1jLF8NqYjIXmw-3rfHXQ" target="_blank" rel="noopener"><strong>Carpeta completa</strong>Todas las piezas en Drive</a>
-  </div>
-</section>
-
-<section id="contacto" class="wrap">
+<section id="contacto">
   <div class="contact">
     <div>
-      <div class="label" style="margin-bottom:16px">Disponible para nuevos proyectos</div>
-      <h2>Creemos algo <em>increíble</em></h2>
+      <div class="open">Disponible para nuevos proyectos</div>
+      <h3 style="margin-top:40px">Creemos algo <em>increíble</em></h3>
+      <a class="sendbtn" href="mailto:alemiranda0399@gmail.com">Escríbeme ✦</a>
     </div>
-    <img src="https://drive.google.com/uc?export=view&id=10qHJophy0IkhA3wwurnYd2dm09zX5uHF" alt="Vilu Miranda">
-  </div>
-  <div class="info" style="margin-top:28px">
-    <p>alemiranda0399@gmail.com · +34 675 133 893 · Sevilla, España</p>
-    <p><a href="mailto:alemiranda0399@gmail.com">Escribirme</a> · <a href="https://www.linkedin.com/in/vilu-miranda/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <div class="info">
+      <p><b>Correo</b>alemiranda0399@gmail.com</p>
+      <p><b>Teléfono</b>+34 675 133 893</p>
+      <p><b>Ubicación</b>Sevilla, España</p>
+      <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/vilu-miranda/" target="_blank" rel="noopener">vilu-miranda</a></p>
+      <p><a href="https://drive.google.com/file/d/1xxZpfEj5pThhRW4xa2Srf5SWW7IzKEUr/view?usp=drivesdk" target="_blank" rel="noopener">Descargar CV →</a></p>
+    </div>
+    <div class="photo">
+      <img src="https://drive.google.com/uc?export=view&id=10qHJophy0IkhA3wwurnYd2dm09zX5uHF" alt="Vilu Miranda">
+    </div>
   </div>
 </section>
 
-<footer>Vilu Miranda · Portafolio · Diseño digital, UX/UI y producto</footer>
+<footer>Gracias por visitar · Vilu Miranda</footer>
 
 </body>
 </html>
