@@ -100,6 +100,27 @@
   .contact img { width: 100%; max-width: 340px; aspect-ratio: 3/4; object-fit: cover; justify-self: end; }
   footer { text-align: center; padding: 30px; color: var(--camel); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; border-top: 1px solid rgba(232,216,196,.12); }
 
+  /* Collage */
+  .collage { position: relative; height: 560px; margin-top: 10px; }
+  .collage img { position: absolute; border-radius: 14px; border: 1px solid rgba(212,175,106,.45); box-shadow: 0 18px 50px rgba(0,0,0,.55); height: auto; transition: transform .4s; }
+  .collage img:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 5; }
+  .c1 { left: 2%;  top: 6%;  width: 21%; transform: rotate(-6deg); }
+  .c2 { left: 25%; top: 0;   width: 27%; transform: rotate(3deg); }
+  .c3 { left: 55%; top: 8%;  width: 21%; transform: rotate(-3deg); }
+  .c4 { left: 79%; top: 2%;  width: 19%; transform: rotate(5deg); }
+  .c5 { left: 4%;  top: 58%; width: 19%; transform: rotate(4deg); }
+  .c6 { left: 27%; top: 56%; width: 22%; transform: rotate(-4deg); }
+  .c7 { left: 52%; top: 58%; width: 24%; transform: rotate(2deg); }
+  .c8 { left: 80%; top: 52%; width: 17%; transform: rotate(-5deg); }
+  .face { left: 41%; top: 24%; width: 19%; aspect-ratio: 3/4; object-fit: cover; z-index: 4; border: 3px solid var(--gold) !important; transform: rotate(-1deg); }
+  .collage .spark { position: absolute; width: 90px; height: 90px; background: var(--chrome); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); z-index: 6; filter: drop-shadow(0 6px 16px rgba(0,0,0,.5)); }
+  .spark.a { left: 36%; top: 2%; } .spark.b { left: 62%; top: 46%; width: 60px; height: 60px; }
+  @media (max-width: 960px) {
+    .collage { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .collage img { position: static; width: 100% !important; transform: none !important; }
+    .face { grid-column: span 2; max-width: 300px; justify-self: center; }
+    .collage .spark { display: none; }
+  }
   @media (max-width: 960px) {
     .hero-body, .two, .about, .contact { grid-template-columns: 1fr; }
     .grid3, .grid4, .files { grid-template-columns: 1fr 1fr; }
@@ -140,6 +161,22 @@
     </div>
   </div>
 </div>
+
+<section class="wrap" style="padding-top:10px">
+  <div class="collage">
+    <img class="c1" src="https://drive.google.com/uc?export=view&id=1hBKuKwxsl7V_2ebInQ7RiZ2B7v30gGx7" alt="Noús mockup">
+    <img class="c2" src="https://drive.google.com/uc?export=view&id=1Lddm-9pyupHL8yvnYPn4C10yn6ToP-ol" alt="Excursia">
+    <img class="c3" src="https://drive.google.com/uc?export=view&id=1mdCXzGXQbOKHUK4Tw15Xob_noZvn4WD5" alt="Carrusel social media">
+    <img class="c4" src="https://drive.google.com/uc?export=view&id=1mOHzwLy3tGMGEg-Ka0AXS53ridOXz5Id" alt="Web">
+    <img class="c5" src="https://drive.google.com/uc?export=view&id=19NsCPy87ibe1pvZY5qZtv680Di9Hphf4" alt="Historia social media">
+    <img class="c6" src="https://drive.google.com/uc?export=view&id=1qk1679IqVCIchx6wbEc7JxfLzIzSnrIK" alt="Infraservix">
+    <img class="c7" src="https://drive.google.com/uc?export=view&id=1CyV9q8d6qc_bY07vJfeQNyZJoBve8DiL" alt="Home web">
+    <img class="c8" src="https://drive.google.com/uc?export=view&id=1_vELqHLtPWkPUSRRBGkNswQVvy06WEJG" alt="Excursia portada">
+    <img class="face" src="https://drive.google.com/uc?export=view&id=1a7Eeb8iB2hr9Tvfzl0lg00N7Cc1tK6dn" alt="Vilu Miranda">
+    <div class="spark a"></div>
+    <div class="spark b"></div>
+  </div>
+</section>
 
 <section id="proyectos" class="wrap">
   <div class="sec-head"><h2>Proyectos seleccionados</h2><a href="#categorias">Ver todas las piezas →</a></div>
