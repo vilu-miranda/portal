@@ -10,14 +10,28 @@
   a { color: #D4AF6A; }
   h1 { font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 10px 0; }
   .box { background: rgba(141,58,60,.12); border: 1px solid rgba(232,216,196,.18); border-radius: 22px; padding: 24px; margin: 20px 0; }
+  img { max-width: 100%; border-radius: 14px; display: block; }
   .back { font-size: .85rem; }
-  .soon { min-height: 50vh; display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-size: 34px; color: #e8cfb8; border-radius: 14px; background: linear-gradient(160deg, #8d3a3c, #1a0a0d); }
+  .grid { columns: 3 320px; column-gap: 18px; }
+  .grid img { width: 100%; margin-bottom: 18px; break-inside: avoid; }
+  @media (max-width: 600px) { .grid { columns: 1; } }
 </style>
 </head>
 <body>
 <a class="back" href="index.html#piezas">← Volver al portafolio</a>
 <h1>Packaging</h1>
 <p class="box">Diseño de envases y empaques.</p>
-<div class="soon">Próximamente</div>
+
+<div class="grid">
+  <img src="images/packaging/01.jpg" alt="Packaging 1" loading="lazy">
+  <img src="images/packaging/02.jpg" alt="Packaging 2" loading="lazy">
+  <img src="images/packaging/03.jpg" alt="Packaging 3" loading="lazy">
+  <img src="images/packaging/04.jpg" alt="Packaging 4" loading="lazy">
+  <img src="images/packaging/05.jpg" alt="Packaging 5" loading="lazy">
+  <img src="images/packaging/06.jpg" alt="Packaging 6" loading="lazy">
+  <img src="images/packaging/07.jpg" alt="Packaging 7" loading="lazy">
+  <img src="images/packaging/08.jpg" alt="Packaging 8" loading="lazy">
+</div>
+
 </body>
 </html>
