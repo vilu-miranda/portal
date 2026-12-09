@@ -11,6 +11,9 @@
   h1 { font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 10px 0; }
   .box { background: rgba(141,58,60,.12); border: 1px solid rgba(232,216,196,.18); border-radius: 22px; padding: 24px; margin: 20px 0; }
   .back { font-size: .85rem; }
+  .grid { columns: 3 320px; column-gap: 18px; }
+  .grid img { width: 100%; margin-bottom: 18px; break-inside: avoid; }
+  @media (max-width: 600px) { .grid { columns: 1; } }
   .cover { width: 100%; max-width: 1280px; margin: 0 auto; border-radius: 0; display: block; }
   .soon { min-height: 50vh; display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-size: 34px; color: #e8cfb8; border-radius: 14px; background: linear-gradient(160deg, #8d3a3c, #1a0a0d); }
 </style>
@@ -20,5 +23,12 @@
 <h1>Print</h1>
 <p class="box">Piezas impresas.</p>
 <img class="cover" src="images/print/01.jpg" alt="Portada de Print">
+
+<div class="grid">
+  <img src="images/print/02.jpg" alt="Print 2" loading="lazy">
+  <img src="images/print/03.jpg" alt="Print 3" loading="lazy">
+  <img src="images/print/04.jpg" alt="Print 4" loading="lazy">
+  <img src="images/print/05.jpg" alt="Print 5" loading="lazy">
+</div>
 </body>
 </html>
